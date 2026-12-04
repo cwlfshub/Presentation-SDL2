@@ -10,7 +10,7 @@
 <body>
 <header class="gamebar">
   <strong>STAGE READY</strong>
-  <div><span id="rank">ROOKIE</span><span id="xp">0 XP</span></div>
+  <div><span id="rank">ROOKIE</span><span id="stars">☆ 0</span><span id="xp">0 XP</span></div>
 </header>
 <main>
   <section class="screen active" id="start" data-screen="0">
@@ -41,11 +41,16 @@
 
   <section class="screen finish" id="finish">
     <div class="hero-icon">🏆</div><p class="kicker">STAGE READY</p>
-    <h1>Quest complete!</h1><p class="lead">You earned 500 XP and unlocked your Final Battle Plan.</p>
+    <h1>Quest complete!</h1><p class="lead">You collected all 5 stars and unlocked your Final Battle Plan.</p>
     <button id="downloadBtn" class="primary" type="button">Download Battle Plan</button>
-    <button id="printBtn" class="secondary" type="button">Print or Save as PDF</button>
+    <button id="printBtn" class="secondary" type="button">Download One-Page PDF</button>
   </section>
 </main>
+<section id="printSummary" aria-hidden="true">
+  <header><h1>Stage Ready: Oral Presentation Battle Plan</h1><p id="printMeta"></p></header>
+  <div id="printContent"></div>
+  <footer class="print-foot">Completed through Stage Ready Presentation Quest</footer>
+</section>
 <footer><button id="backBtn" type="button" aria-label="Go to previous screen">← Back</button><div class="meter"><span id="meterBar"></span></div><span id="stepText">Start</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>

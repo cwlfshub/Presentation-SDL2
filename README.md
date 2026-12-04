@@ -2,13 +2,16 @@
 
 A mobile-first single-player SDL for ITE oral presentation preparation.
 
-## Mobile design
-- Exactly one idea, question or action per screen
-- Student profile split across three screens
-- Each presentation skill is taught on its own screen
+## Key design
+- One idea, question or action per mobile screen
+- Five missions with one star awarded for each completed mission
+- Clear context and a sample example before the voice-emphasis task
 - Each MCQ appears on a separate screen
-- Each mission ends with one guided response and a reward screen
-- Five missions, 500 XP and a downloadable Final Battle Plan
+- Final Battle Plan prints as one compact A4 page instead of printing the game screens
+- Student answers auto-save in the browser
+
+## Saving the final PDF
+On the results screen, select **Download One-Page PDF**. In the phone or browser print dialog, choose **Save as PDF**. Only the consolidated Battle Plan is included.
 
 ## GitHub Pages
 Upload `index.html`, `styles.css` and `script.js` to the repository root. In **Settings > Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
