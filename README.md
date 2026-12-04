@@ -1,16 +1,17 @@
-# Presentation Quest: Simplified ITE SDL
+# Presentation Quest: Guided ITE SDL
 
-Five simple mission screens that reveal one at a time:
-1. Look ready
-2. Speak clearly
-3. Start strong
-4. Practise for one minute
-5. Make an assessment plan
+This version restores the fuller five-mission learning design while keeping instructions short and easy to follow.
 
-The package auto-saves answers in the student's browser and creates a downloadable answer summary.
+## Design
+- Student details are entered once on the welcome page.
+- Every mission opens as a separate full page.
+- Name, class and topic are not repeated above the tasks.
+- Each mission includes teaching points, a worked example, a practical task and simple instructions.
+- Answers auto-save in the browser.
+- Students download a final answer summary for submission.
 
-## Publish with GitHub Pages
-1. Upload `index.html`, `styles.css`, and `script.js` to the root of a GitHub repository.
-2. Go to **Settings > Pages**.
-3. Select **Deploy from a branch**, `main`, and `/ (root)`.
-4. Save and use the GitHub Pages URL provided.
+## Publish on GitHub Pages
+1. Upload `index.html`, `styles.css` and `script.js` to the repository root.
+2. Open **Settings > Pages**.
+3. Choose **Deploy from a branch**.
+4. Select `main` and `/ (root)`, then save.

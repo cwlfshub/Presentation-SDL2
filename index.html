@@ -2,86 +2,127 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10243d">
   <title>Presentation Quest | ITE SDL</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar"><div><strong>PRESENTATION QUEST</strong><small>ITE Oral Presentation Prep</small></div><button id="resetBtn" class="secondary">Reset</button></header>
+<header class="topbar">
+  <div><strong>PRESENTATION QUEST</strong><small>Oral Presentation Assessment Prep</small></div>
+  <div class="top-actions"><span id="miniProgress">0/5</span><button id="resetBtn" class="ghost" type="button">Reset</button></div>
+</header>
 <main>
-  <section id="welcome" class="card hero">
-    <div><p class="tag">5 SHORT MISSIONS • ABOUT 30 MINUTES</p><h1>Get ready for your oral presentation</h1><p>Complete one simple mission at a time. Your answers will be saved on this device.</p></div>
-    <div class="start-box">
+  <section id="welcome" class="page welcome-page">
+    <div class="welcome-copy">
+      <p class="eyebrow">GUIDED SDL • 5 MISSIONS • 45–60 MINUTES</p>
+      <h1>Build the skills for your oral presentation</h1>
+      <p>Follow one page at a time. Each mission gives you short teaching points, an example and a practical task.</p>
+      <ul class="welcome-list"><li>Plan confident body language</li><li>Improve voice and delivery</li><li>Build a strong opening</li><li>Complete a timed rehearsal</li><li>Download your assessment plan</li></ul>
+    </div>
+    <div class="panel start-panel">
+      <h2>Before you begin</h2>
+      <p>Enter these details once. They will only appear in your final downloaded summary.</p>
       <label>Name<input id="studentName" autocomplete="name"></label>
       <label>Class<input id="studentClass" placeholder="Example: CN2401A"></label>
       <label>Presentation topic<input id="topic" placeholder="What will you present?"></label>
-      <button id="startBtn" class="primary">Start Mission 1</button>
+      <button id="startBtn" class="primary full" type="button">Start Mission 1 →</button>
+      <p class="small">Your work saves automatically on this device.</p>
     </div>
   </section>
 
   <section id="workspace" hidden>
-    <section class="card status" aria-label="Course progress">
-      <div><p class="tag">YOUR PROGRESS</p><h2 id="welcomeName">Let’s begin</h2></div>
-      <div><progress id="progress" max="5" value="0">0 of 5 missions</progress><p id="progressText" aria-live="polite">0 of 5 missions completed</p></div>
-    </section>
+    <div class="progress-shell" aria-label="SDL progress">
+      <div class="progress-label"><span id="pageLabel">Mission 1 of 5</span><span id="percentText">0%</span></div>
+      <progress id="progress" max="5" value="0">0 of 5 missions</progress>
+    </div>
 
     <form id="questForm">
-      <section class="card mission" data-mission="1">
-        <p class="step">MISSION 1 OF 5 • ABOUT 5 MINUTES</p><h2 tabindex="-1">Look ready</h2>
-        <div class="learn"><strong>Learn:</strong> Stand straight, look at the audience and keep your hands visible.</div>
-        <div class="example"><strong>Example:</strong> “I will look at the centre, left and right of the class.”</div>
-        <label>Write one action you will use.<textarea name="m1" required placeholder="I will..."></textarea></label>
-        <div class="practice"><strong>Try it:</strong> Stand up and say one sentence from your presentation.</div>
-        <button type="button" class="primary next">Complete Mission 1</button>
+      <section class="page mission" data-page="1">
+        <div class="page-head"><span class="number">1</span><div><p class="eyebrow">BODY LANGUAGE LAB • 8–10 MIN</p><h1 tabindex="-1">Look confident before you speak</h1><p class="outcome">You will create a simple body-language plan and practise one sentence.</p></div></div>
+        <div class="teaching-grid">
+          <article><span>🧍</span><h3>Posture</h3><p>Plant both feet. Stand tall but relaxed. Keep your chin level.</p></article>
+          <article><span>👀</span><h3>Eye contact</h3><p>Look at the left, centre and right sections of the audience.</p></article>
+          <article><span>🤲</span><h3>Gestures</h3><p>Keep your hands visible. Gesture only when it supports your words.</p></article>
+        </div>
+        <div class="example"><strong>Worked example</strong><p>Say, “There are <strong>three</strong> benefits.” Show three fingers on “three”, look across the room, then rest your hands.</p></div>
+        <div class="task">
+          <h2>Task 1: Make your body-language plan</h2>
+          <label>What will you do with your posture?<span class="hint">Example: I will plant both feet before I start.</span><textarea name="m1posture" required placeholder="I will..."></textarea></label>
+          <label>Write one sentence and describe the gesture you will use.<span class="hint">Example: “There are three reasons.” I will show three fingers.</span><textarea name="m1gesture" required></textarea></label>
+          <label class="check"><input type="checkbox" name="m1practice" required> I stood up and practised my sentence once.</label>
+        </div>
+        <div class="nav-row"><span></span><button class="primary next" type="button">Complete Mission 1 →</button></div>
       </section>
 
-      <section class="card mission" data-mission="2" hidden>
-        <p class="step">MISSION 2 OF 5 • ABOUT 5 MINUTES</p><h2 tabindex="-1">Speak clearly</h2>
-        <div class="learn"><strong>Learn:</strong> Speak loudly enough, slow down and pause after an important point.</div>
-        <div class="example"><strong>Example:</strong> “Food waste affects everyone in Singapore.”</div>
-        <label>Write one important sentence from your presentation.<textarea name="m2" required placeholder="My important sentence is..."></textarea></label>
-        <div class="practice"><strong>Try it:</strong> Say the sentence twice. Make the second try clearer.</div>
-        <button type="button" class="primary next">Complete Mission 2</button>
+      <section class="page mission" data-page="2" hidden>
+        <div class="page-head"><span class="number">2</span><div><p class="eyebrow">VOICE POWER-UP • 8–10 MIN</p><h1 tabindex="-1">Make your message easy to hear</h1><p class="outcome">You will mark one key line for volume, stress and pauses.</p></div></div>
+        <div class="teaching-grid">
+          <article><span>🔊</span><h3>Volume</h3><p>Aim your voice at the back row. Speak clearly without shouting.</p></article>
+          <article><span>⏸️</span><h3>Pace</h3><p>Slow down and pause for 1–2 seconds after an important idea.</p></article>
+          <article><span>🎵</span><h3>Voice variety</h3><p>Stress key words. Let your voice rise for a question and fall for a firm point.</p></article>
+        </div>
+        <div class="example"><strong>Worked example</strong><p>“This is our <strong>BEST</strong> option. / It saves time, money and effort.” Stress “best” and pause at “/”.</p></div>
+        <div class="task">
+          <h2>Task 2: Prepare one important line</h2>
+          <label>Write one important line from your presentation.<textarea name="m2line" required placeholder="My key line is..."></textarea></label>
+          <label>Which word will you stress, and where will you pause?<span class="hint">Example: Stress SAFE. Pause after the first sentence.</span><textarea name="m2voice" required></textarea></label>
+          <div class="practice-box"><strong>Practise:</strong> Say the line twice. On the second try, speak louder, stress the key word and use the pause.</div>
+          <label class="check"><input type="checkbox" name="m2practice" required> I practised the line twice.</label>
+        </div>
+        <div class="nav-row"><button class="secondary back" type="button">← Back</button><button class="primary next" type="button">Complete Mission 2 →</button></div>
       </section>
 
-      <section class="card mission" data-mission="3" hidden>
-        <p class="step">MISSION 3 OF 5 • ABOUT 5 MINUTES</p><h2 tabindex="-1">Start strong</h2>
-        <div class="learn"><strong>Learn:</strong> Start with a question to gain attention.</div>
-        <div class="example"><strong>Example:</strong> “Have you ever wondered how much food we waste every day?”</div>
-        <label>Complete the question.<span class="prompt">Have you ever wondered…</span><textarea name="m3" required placeholder="Write the rest of your question"></textarea></label>
-        <div class="practice"><strong>Try it:</strong> Look up and say your complete question aloud.</div>
-        <button type="button" class="primary next">Complete Mission 3</button>
+      <section class="page mission" data-page="3" hidden>
+        <div class="page-head"><span class="number">3</span><div><p class="eyebrow">OPENING BUILDER • 8–10 MIN</p><h1 tabindex="-1">Start strong and gain attention</h1><p class="outcome">You will write a 20–30 second opening for your assessment.</p></div></div>
+        <div class="formula"><strong>Simple formula</strong><span>Hook</span><b>→</b><span>Introduce topic</span><b>→</b><span>Preview key points</span></div>
+        <div class="example"><strong>Worked example</strong><p>“What if one simple habit could save you $300 a year? Today I will share three ways students can reduce food waste: plan, store and reuse.”</p></div>
+        <div class="task">
+          <h2>Task 3: Build your opening</h2>
+          <label>Choose one hook<select name="m3hooktype" required><option value="">Choose one</option><option>Question</option><option>Surprising fact</option><option>Short scenario</option><option>Bold statement</option><option>Show an object or image</option></select></label>
+          <label>Write your hook.<textarea name="m3hook" required placeholder="Make the audience curious."></textarea></label>
+          <label>Write your full opening.<span class="hint">Include the hook, your topic and a preview of your key points.</span><textarea class="tall" name="m3opening" required></textarea></label>
+        </div>
+        <div class="nav-row"><button class="secondary back" type="button">← Back</button><button class="primary next" type="button">Complete Mission 3 →</button></div>
       </section>
 
-      <section class="card mission" data-mission="4" hidden>
-        <p class="step">MISSION 4 OF 5 • ABOUT 7 MINUTES</p><h2 tabindex="-1">Practise for one minute</h2>
-        <div class="learn"><strong>Do this:</strong> Present your opening and one key point for 60 seconds.</div>
-        <div class="timer"><output id="timerDisplay">01:00</output><button type="button" id="timerBtn" class="secondary">Start timer</button></div>
-        <label>What did you do well?<textarea name="m4good" required placeholder="I did well when..."></textarea></label>
-        <label>What will you improve?<textarea name="m4improve" required placeholder="I will improve by..."></textarea></label>
-        <button type="button" class="primary next">Complete Mission 4</button>
+      <section class="page mission" data-page="4" hidden>
+        <div class="page-head"><span class="number">4</span><div><p class="eyebrow">ASSESSMENT REHEARSAL • 10–12 MIN</p><h1 tabindex="-1">Try a one-minute presentation</h1><p class="outcome">You will rehearse, notice one strength and choose one improvement.</p></div></div>
+        <div class="steps"><div><b>1</b><span>Stand up and get ready.</span></div><div><b>2</b><span>Present your opening and one key point.</span></div><div><b>3</b><span>Use the timer. Continue even if you make a mistake.</span></div></div>
+        <div class="timer"><output id="timerDisplay" aria-live="polite">01:00</output><button id="timerBtn" class="primary" type="button">Start 60-second timer</button></div>
+        <div class="task">
+          <h2>Task 4: Reflect on your rehearsal</h2>
+          <div class="quick-check"><p>During your rehearsal, try to:</p><ul><li>Face the audience</li><li>Use left-centre-right eye contact</li><li>Speak clearly enough for the back row</li><li>Pause after important points</li></ul></div>
+          <label>What did you do well?<textarea name="m4strength" required placeholder="One thing I did well was..."></textarea></label>
+          <label>What will you improve on your next try?<span class="hint">Choose one specific action. Example: I will slow down after my opening question.</span><textarea name="m4improve" required></textarea></label>
+        </div>
+        <div class="nav-row"><button class="secondary back" type="button">← Back</button><button class="primary next" type="button">Complete Mission 4 →</button></div>
       </section>
 
-      <section class="card mission" data-mission="5" hidden>
-        <p class="step">MISSION 5 OF 5 • ABOUT 5 MINUTES</p><h2 tabindex="-1">Make your assessment plan</h2>
-        <div class="example"><strong>Example:</strong> If I forget, I will pause, breathe and check my cue card.</div>
-        <label>Before presenting, I will…<textarea name="m5before" required></textarea></label>
-        <label>During my presentation, I will…<textarea name="m5during" required></textarea></label>
-        <label>If I forget what to say, I will…<textarea name="m5forget" required></textarea></label>
-        <button type="button" class="primary next">Finish my SDL</button>
+      <section class="page mission" data-page="5" hidden>
+        <div class="page-head"><span class="number">5</span><div><p class="eyebrow">ASSESSMENT GAME PLAN • 8–10 MIN</p><h1 tabindex="-1">Prepare for the real assessment</h1><p class="outcome">You will create a practical plan for before, during and after a mistake.</p></div></div>
+        <div class="example"><strong>Use clear actions</strong><p>Instead of “be confident”, write: “I will plant my feet, breathe out slowly and look at the audience before my first line.”</p></div>
+        <div class="task">
+          <h2>Task 5: Complete your action plan</h2>
+          <label>Before I present, I will…<textarea name="m5before" required></textarea></label>
+          <label>During my presentation, I will focus on…<textarea name="m5during" required></textarea></label>
+          <label>If I lose my place, I will…<span class="hint">Example: Pause, breathe, check my cue card and continue.</span><textarea name="m5recover" required></textarea></label>
+          <label>My final rehearsal date and time<input type="datetime-local" name="m5date" required></label>
+          <label class="check"><input type="checkbox" name="pledge" required> I will complete at least one full rehearsal before the assessment.</label>
+        </div>
+        <div class="nav-row"><button class="secondary back" type="button">← Back</button><button class="primary next" type="button">Finish my SDL →</button></div>
       </section>
     </form>
 
-    <section id="finish" class="card finish" hidden>
-      <div class="trophy" aria-hidden="true">★</div><p class="tag">ALL FIVE MISSIONS COMPLETE</p><h2 tabindex="-1">Your presentation plan is ready</h2>
+    <section id="finish" class="page finish" hidden>
+      <div class="finish-mark" aria-hidden="true">✓</div><p class="eyebrow">QUEST COMPLETE</p><h1 tabindex="-1">Your assessment plan is ready</h1>
       <p>Download your answers and submit the file as instructed by your lecturer.</p>
-      <div class="actions"><button id="downloadBtn" class="primary">Download my answers</button><button id="printBtn" class="secondary">Print or save as PDF</button></div>
-      <pre id="summary"></pre>
+      <div class="finish-actions"><button id="downloadBtn" class="primary" type="button">Download answer summary</button><button id="printBtn" class="secondary" type="button">Print or save as PDF</button></div>
+      <details><summary>Preview my answers</summary><pre id="summary"></pre></details>
     </section>
   </section>
 </main>
-<div id="message" role="status" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
 </body>
 </html>
